@@ -5,6 +5,7 @@ services:
     build: https://github.com/kynrek/dvdfs.git
     container_name: dvdfs
     restart: unless-stopped
+    # network_mode: none                  # dvdfs needs a network only for the Plex settings below
     devices: [/dev/fuse]
     cap_add: [SYS_ADMIN]                    # needed to mount a FUSE file system
     security_opt: [apparmor:unconfined]
