@@ -1,0 +1,21 @@
+# Works as a Portainer stack too. The two folders on the left are the ones to change.
+services:
+  dvdfs:
+    image: dvdfs
+    build: https://github.com/kynrek/dvdfs.git
+    container_name: dvdfs
+    restart: unless-stopped
+    devices: [/dev/fuse]
+    cap_add: [SYS_ADMIN]                    # needed to mount a FUSE file system
+    security_opt: [apparmor:unconfined]
+    environment:
+      ISO_DIRS: /isos
+      SCAN_MINUTES: 15
+      # Optional: tell Plex when files appear or disappear
+      # PLEX_URL: http://192.0.2.10:32400
+      # PLEX_TOKEN: ${PLEX_TOKEN}
+      # PLEX_LIBRARIES: "1,2"
+    volumes:
+      - /path/to/your/isos:/isos:ro
+      - ./data:/data                        # index and names.json
+      - /mnt/dvdfs:/mnt/dvdfs:rshared       # the files appear on the host in /mnt/dvdfs/mount

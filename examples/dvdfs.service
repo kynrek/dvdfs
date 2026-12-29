@@ -1,0 +1,19 @@
+# without Docker: /etc/systemd/system/dvdfs.service (change User and the paths)
+[Unit]
+Description=DVD ISOs as video files
+After=network-online.target remote-fs.target
+Before=docker.service
+
+[Service]
+User=media
+LimitNOFILE=65536
+Environment=DVDFS_DATA=/var/lib/dvdfs
+ExecStartPre=-+/bin/umount -l /mnt/dvdfs/mount
+ExecStartPre=+/usr/bin/install -d -o media /mnt/dvdfs/mount
+ExecStart=/usr/bin/python3 -u /opt/dvdfs/dvdfs.py mount /mnt/dvdfs/mount
+ExecStop=+/bin/umount -l /mnt/dvdfs/mount
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
